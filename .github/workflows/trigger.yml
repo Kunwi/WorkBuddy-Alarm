@@ -1,0 +1,17 @@
+name: Trigger WorkBuddy
+
+on:
+  schedule:
+    - cron: "17 23 * * *"   # 北京 07:17
+    - cron: "17 4 * * *"    # 北京 12:17
+    - cron: "37 15 * * *"   # 北京 23:37
+  workflow_dispatch:
+
+jobs:
+  fire:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch old repo
+        env:
+          GH_TOKEN: ${{ secrets.DISPATCH_PAT }}
+        run: gh workflow run workbuddy.yml --repo Kunwi/WorkBuddy-Daily --ref main
